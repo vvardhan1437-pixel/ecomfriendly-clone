@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EcomFriendly — Meesho &amp; Flipkart Seller Tools</title>
+  <meta name="description" content="Free and premium tools for Indian Meesho and Flipkart sellers: listing automation, label cropping, profit analysis, image generation and competitor research." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var dark = localStorage.getItem('ecomfriendly_theme') === 'dark';
+        root.classList.toggle('dark', dark);
+        root.style.colorScheme = dark ? 'dark' : 'light';
+
+        var level = parseInt(localStorage.getItem('ecomfriendly_dark_level'), 10);
+        if (isNaN(level)) level = 55;
+        level = Math.max(0, Math.min(100, level));
+        root.style.setProperty('--dark-amt', level + '%');
+        root.style.setProperty('--dark-ratio', String(level / 100));
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <!-- Sticky Navigation -->
+    <nav class="site-nav" aria-label="Primary navigation">
+      <div class="nav-inner">
+        <div class="nav-left">
+          <a class="brand-link" href="#top">
+            <img alt="EcomFriendly logo" width="36" height="36" src="logo.svg" />
+            <span class="brand-wordmark"><span class="brand-green">Ecom</span>Friendly</span>
+          </a>
+        </div>
+
+        <div class="nav-center">
+          <!-- Our Tools Dropdown -->
+          <div class="nav-dropdown" data-dropdown="tools">
+            <span class="nav-dd-trigger-wrap">
+              <a class="nav-link" href="#tools">Our Tools</a>
+              <button type="button" class="nav-dd-btn" aria-label="Show Our Tools links" aria-expanded="false" aria-controls="nav-dropdown-tools">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"></path>
+                </svg>
+              </button>
+            </span>
+            <div id="nav-dropdown-tools" class="nav-dd-panel" hidden>
+              <span class="nav-dd-bridge" aria-hidden="true"></span>
+              <div class="nav-dd-grid">
+                <a class="nav-dd-item" href="https://ecomfriendly.com/autolister" target="_blank" rel="noopener noreferrer">
+                  <span class="nav-dd-title">AutoLister AI</span>
+                  <span class="nav-dd-desc">Bulk-generate Meesho &amp; Flipkart listings from photos.</span>
+                </a>
+                <a class="nav-dd-item" href="https://ecomfriendly.com/meesho-automation-extension" target="_blank" rel="noopener noreferrer">
+                  <span class="nav-dd-title">Meesho Automation Tool</span>
+                  <span class="nav-dd-desc">Autofill listings, images and orders on the supplier panel.</span>
+                </a>
+                <a class="nav-dd-item" href="https://ecomfriendly.com/listings/flipkart-automation" target="_blank" rel="noopener noreferrer">
+                  <span class="nav-dd-title">Flipkart Automation Tool</span>
+                  <span class="nav-dd-desc">Capture a listing once, refill it across products.</span>
+                </a>
+                <a class="nav-dd-item" href="https://ecomfriendly.com/listings/seller-lens" target="_blank" rel="noopener noreferrer">
+                  <span class="nav-dd-title">Meesho Price Tracker</span>
+                  <span class="nav-dd-desc">Track competitor pricing and stock movement.</span>
+                </a>
+                <a class="nav-dd-item" href="https://ecomfriendly.com/meesho-label-cropper" target="_blank" rel="noopener noreferrer">
+                  <span class="nav-dd-title">Meesho Label Cropper</span>
+                  <span class="nav-dd-desc">Crop shipping labels in bulk. Free.</span>
+                </a>
+                <a class="nav-dd-item" href="https://ecomfriendly.com/flipkart-label-cropper" target="_blank" rel="noopener noreferrer">
+                  <span class="nav-dd-title">Flipkart Label Cropper</span>
+                  <span class="nav-dd-desc">Crop Flipkart labels in bulk. Free.</span>
+                </a>
+                <a class="nav-dd-item" href="https://ecomfriendly.com/meesho-profit-calculator" target="_blank" rel="noopener noreferrer">
+                  <span class="nav-dd-title">Meesho Profit Calculator</span>
+                  <span class="nav-dd-desc">Check margin after fees before you list. Free.</span>
+                </a>
+                <a class="nav-dd-item" href="https://ecomfriendly.com/flipkart-ad-roi-calculator" target="_blank" rel="noopener noreferrer">
+                  <span class="nav-dd-title">Flipkart Ad ROI Calculator</span>
+                  <span class="nav-dd-desc">Work out whether the ad spend pays back. Free.</span>
+                </a>
+              </div>
+              <a class="nav-dd-footer" href="#tools">See everything →</a>
+            </div>
+          </div>
+
+          <a class="nav-link" href="#features">Features</a>
+
+          <!-- Services Dropdown -->
+          <div class="nav-dropdown" data-dropdown="services">
+            <span class="nav-dd-trigger-wrap">
+              <a class="nav-link" href="https://ecomfriendly.com/account-management" target="_blank" rel="noopener noreferrer">Services</a>
+              <button type="button" class="nav-dd-btn" aria-label="Show Services links" aria-expanded="false" aria-controls="nav-dropdown-services">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"></path>
+                </svg>
+              </button>
+            </span>
+            <div id="nav-dropdown-services" class="nav-dd-panel" hidden>
+              <span class="nav-dd-bridge" aria-hidden="true"></span>
+              <div class="nav-dd-grid">
+                <a class="nav-dd-item" href="https://ecomfriendly.com/flipkart-account-management-services" target="_blank" rel="noopener noreferrer">
+                  <span class="nav-dd-title">Flipkart Account Management</span>
+                  <span class="nav-dd-desc">Flipkart Seller Hub</span>
+                </a>
+                <a class="nav-dd-item" href="https://ecomfriendly.com/meesho-account-management-services" target="_blank" rel="noopener noreferrer">
+                  <span class="nav-dd-title">Meesho Account Management</span>
+                  <span class="nav-dd-desc">Meesho Supplier Panel</span>
+                </a>
+                <a class="nav-dd-item" href="https://ecomfriendly.com/myntra-account-management" target="_blank" rel="noopener noreferrer">
+                  <span class="nav-dd-title">Myntra Account Management</span>
+                  <span class="nav-dd-desc">Myntra Partner Portal</span>
+                </a>
+                <a class="nav-dd-item" href="https://ecomfriendly.com/amazon-account-management" target="_blank" rel="noopener noreferrer">
+                  <span class="nav-dd-title">Amazon Account Management</span>
+                  <span class="nav-dd-desc">Amazon Seller Central</span>
+                </a>
+                <a class="nav-dd-item" href="https://ecomfriendly.com/jiomart-account-management" target="_blank" rel="noopener noreferrer">
+                  <span class="nav-dd-title">JioMart Account Management</span>
+                  <span class="nav-dd-desc">JioMart Seller Panel</span>
+                </a>
+              </div>
+              <a class="nav-dd-footer" href="https://ecomfriendly.com/account-management" target="_blank" rel="noopener noreferrer">See all marketplaces →</a>
+            </div>
+          </div>
+
+          <a class="nav-link" href="https://ecomfriendly.com/pricing" target="_blank" rel="noopener noreferrer">Pricing</a>
+          <a class="nav-link" href="#blog">Blog</a>
+          <a class="nav-link" href="https://ecomfriendly.com/contact" target="_blank" rel="noopener noreferrer">Contact</a>
+        </div>
+
+        <div class="nav-right">
+          <div class="theme-control" id="themeControl">
+            <button type="button" class="theme-toggle theme-toggle--compact" id="themeToggle" aria-label="Turn on night mode" aria-pressed="false" title="Turn on night mode">
+              <span class="theme-toggle__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                </svg>
+              </span>
+              <span class="theme-toggle__track" aria-hidden="true"><span class="theme-toggle__thumb"></span></span>
+            </button>
+            <button type="button" class="theme-control__more" id="themeMoreBtn" aria-label="Adjust night mode darkness" aria-expanded="false" aria-controls="themePopover" hidden>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path>
+              </svg>
+            </button>
+            <div class="theme-control__popover" id="themePopover" hidden>
+              <div class="theme-control__title">
+                <span>Night mode darkness</span>
+                <span class="theme-control__value" id="darkLevelValue">55%</span>
+              </div>
+              <input type="range" min="0" max="100" value="55" class="theme-control__range" id="darkLevelRange" aria-label="Night mode darkness percentage" />
+              <div class="theme-control__presets" role="group" aria-label="Darkness presets">
+                <button type="button" class="theme-control__preset" data-level="20" aria-pressed="false">Soft</button>
+                <button type="button" class="theme-control__preset" data-level="55" aria-pressed="true">Mid</button>
+                <button type="button" class="theme-control__preset" data-level="80" aria-pressed="false">Deep</button>
+                <button type="button" class="theme-control__preset" data-level="100" aria-pressed="false">OLED</button>
+              </div>
+              <p class="theme-control__hint">Slide left for slate contrast or right for true black surfaces.</p>
+            </div>
+          </div>
+
+          <div class="nav-auth">
+            <a class="btn-outline btn-nav" href="https://ecomfriendly.com/auth/login" target="_blank" rel="noopener noreferrer">Login</a>
+            <a class="btn-primary btn-nav" href="https://ecomfriendly.com/auth/signup" target="_blank" rel="noopener noreferrer">Get Started</a>
+          </div>
+
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-navigation">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-navigation" class="mobile-nav" hidden>
+        <div class="mobile-nav-inner">
+          <a class="mobile-nav-link" href="#tools">Our Tools</a>
+          <a class="mobile-nav-link" href="#features">Features</a>
+          <a class="mobile-nav-link" href="https://ecomfriendly.com/account-management" target="_blank" rel="noopener noreferrer">Services</a>
+          <a class="mobile-nav-link" href="https://ecomfriendly.com/pricing" target="_blank" rel="noopener noreferrer">Pricing</a>
+          <a class="mobile-nav-link" href="#blog">Blog</a>
+          <a class="mobile-nav-link" href="https://ecomfriendly.com/contact" target="_blank" rel="noopener noreferrer">Contact</a>
+          <div class="mobile-nav-actions">
+            <a class="btn-outline" href="https://ecomfriendly.com/auth/login" target="_blank" rel="noopener noreferrer">Login</a>
+            <a class="btn-primary" href="https://ecomfriendly.com/auth/signup" target="_blank" rel="noopener noreferrer">Get Started</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main id="top" class="site-main">
+      <!-- Announcement Marquee -->
+      <div class="ann-bar">
+        <div class="ann-track">
+          <a class="ann-item" href="https://ecomfriendly.com/autolister" target="_blank" rel="noopener noreferrer">
+            ⭐ NEW: <strong>AutoLister AI</strong> — our AI bulk listing tool. Upload photos, AI builds your entire Meesho catalog for you. <span class="ann-u">Try it free →</span>
+          </a>
+          <span class="ann-sep" aria-hidden="true">•</span>
+          <a href="https://wa.me/919373996978?text=Hi%20EcomFriendly%20support%2C%20I%20need%20some%20help." target="_blank" rel="noopener noreferrer" class="ann-item">
+            💬 Need help? <strong>Chat with EcomFriendly support on WhatsApp</strong> — we usually reply within 2 hours. <span class="ann-u">Message us →</span>
+          </a>
+          <span class="ann-sep" aria-hidden="true">•</span>
+          <a class="ann-item" href="https://ecomfriendly.com/autolister" target="_blank" rel="noopener noreferrer">
+            ⭐ NEW: <strong>AutoLister AI</strong> — our AI bulk listing tool. Upload photos, AI builds your entire Meesho catalog for you. <span class="ann-u">Try it free →</span>
+          </a>
+          <span class="ann-sep" aria-hidden="true">•</span>
+          <a href="https://wa.me/919373996978?text=Hi%20EcomFriendly%20support%2C%20I%20need%20some%20help." target="_blank" rel="noopener noreferrer" class="ann-item">
+            💬 Need help? <strong>Chat with EcomFriendly support on WhatsApp</strong> — we usually reply within 2 hours. <span class="ann-u">Message us →</span>
+          </a>
+          <span class="ann-sep" aria-hidden="true">•</span>
+        </div>
+      </div>
+
+      <!-- Aurora Hero -->
+      <section class="aurora-hero">
+        <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
+        <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="hero-pill">🇮🇳 Built for Indian Meesho &amp; Flipkart Sellers</div>
+          <h1 class="hero-title">Sell More. Work Less.<br />With EcomFriendly Tools.</h1>
+          <p class="hero-subtitle">Browser extensions and tools that automate your Meesho &amp; Flipkart business — bulk listing, image generation, and more.</p>
+          <div class="hero-ctas">
+            <a class="hero-btn-white" href="#tools">View All Tools →</a>
+            <a class="hero-btn-ghost" href="https://ecomfriendly.com/auth/signup" target="_blank" rel="noopener noreferrer">Get Started Free</a>
+          </div>
+          <p class="hero-trust">⭐ Trusted by 10,000+ Meesho sellers across India</p>
+        </div>
+      </section>
+
+      <!-- Manual Mode Banner -->
+      <section class="manual-banner">
+        <div class="manual-inner">
+          <div class="manual-copy">
+            <span class="manual-badge">New · A first for AutoLister</span>
+            <h2 class="manual-title">Free unlimited bulk listing — the whole catalog builder, without the AI</h2>
+            <p class="manual-desc">
+              Manual Mode does everything AutoLister has always done — reads your official Meesho or Flipkart template, hosts your images, fills HSN and GST, checks compliance and exports an upload-ready sheet. You write the product name and features instead of the AI. <strong>No tokens, no daily cap, no plan.</strong>
+            </p>
+            <ul class="manual-perks">
+              <li>♾️ Unlimited listings</li>
+              <li>₹0 forever</li>
+              <li>Meesho &amp; Flipkart</li>
+              <li>Upload-ready .xlsx</li>
+            </ul>
+          </div>
+          <div class="manual-actions">
+            <a class="manual-btn-white" href="https://ecomfriendly.com/autolister#manual-mode" target="_blank" rel="noopener noreferrer">See how Manual Mode works →</a>
+            <a class="manual-btn-ghost" href="https://ecomfriendly.com/dashboard/autolister" target="_blank" rel="noopener noreferrer">Start listing free</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Bar -->
+      <section class="stats-bar" aria-label="Platform highlights">
+        <div class="stats-grid">
+          <div>
+            <div class="stat-value" data-count="10000" data-suffix="+">10,000+</div>
+            <div class="stat-label">Active Sellers</div>
+          </div>
+          <div>
+            <div class="stat-value" data-count="6" data-suffix="+">6+</div>
+            <div class="stat-label">Free Tools</div>
+          </div>
+          <div>
+            <div class="stat-value" data-count="100" data-suffix="%">100%</div>
+            <div class="stat-label">Browser-Safe</div>
+          </div>
+          <div>
+            <div class="stat-value" data-count="4.8" data-decimals="1" data-suffix="★">4.8★</div>
+            <div class="stat-label">Seller Rating</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Tools Spotlight Carousel -->
+      <section class="spotlight-section">
+        <div class="container-6xl">
+          <div class="spotlight-heading">
+            <span class="eyebrow">Featured Tools</span>
+            <h2 class="section-title-left">See exactly what each tool does</h2>
+            <p class="section-sub-left">Our main tools, one at a time — the problem each one solves and how it works.</p>
+          </div>
+
+          <div class="spotlight-card" id="spotlightCard" tabindex="0" aria-roledescription="carousel" aria-label="Featured tools spotlight">
+            <div class="spotlight-grid">
+              <div class="spotlight-copy fade-up" id="spotlightCopy">
+                <!-- Populated dynamically by app.js -->
+              </div>
+              <div class="spotlight-preview">
+                <div class="fade-up preview-wrap" id="spotlightPreview">
+                  <!-- Populated dynamically by app.js -->
+                </div>
+              </div>
+            </div>
+
+            <div class="spotlight-controls">
+              <button type="button" class="spotlight-arrow" id="spotlightPrev" aria-label="Previous tool">‹</button>
+              <div class="spotlight-dots" id="spotlightDots" role="tablist" aria-label="Select featured tool">
+                <!-- Populated dynamically by app.js -->
+              </div>
+              <button type="button" class="spotlight-arrow" id="spotlightNext" aria-label="Next tool">›</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Tools Section -->
+      <section id="tools" class="tools-section">
+        <div class="container-6xl">
+          <div class="section-center-head">
+            <h2 class="section-title">Our Tools</h2>
+            <p class="section-sub">Everything you need to scale your Meesho &amp; Flipkart business</p>
+          </div>
+
+          <!-- Meesho Tools Banner -->
+          <div class="mp-banner mp-banner--meesho">
+            <div class="mp-banner-left">
+              <span class="mp-icon">M</span>
+              <div>
+                <div class="mp-name">Meesho Tools</div>
+                <div class="mp-count">7 tools for Meesho sellers</div>
+              </div>
+            </div>
+            <a class="mp-view-all" href="https://ecomfriendly.com/tools/meesho" target="_blank" rel="noopener noreferrer" aria-label="View all Meesho tools">View all →</a>
+          </div>
+
+          <div class="mp-intro-copy">
+            <p>Preparing today's dispatch? Use the free <a href="https://ecomfriendly.com/meesho-label-cropper" target="_blank" rel="noopener noreferrer">Meesho Label Cropper</a> to process multiple dispatch PDFs, remove supported invoice sections, sort labels by SKU or courier, and create print-ready thermal or A4 output.</p>
+            <p>Repeating the same catalog work? The <a href="https://ecomfriendly.com/meesho-automation-extension" target="_blank" rel="noopener noreferrer">Meesho Automation Extension</a> captures reusable listing profiles and bulk autofills open catalog tabs. For focused form filling, see the <a href="https://ecomfriendly.com/tools/meesho-autofill-extension" target="_blank" rel="noopener noreferrer">Meesho Autofill Extension</a>; for competitor pricing, use the <a href="https://ecomfriendly.com/listings/seller-lens" target="_blank" rel="noopener noreferrer">Meesho Price Tracker Extension</a>.</p>
+            <p>Building a new catalog? Follow the <a href="https://ecomfriendly.com/meesho-bulk-upload-products" target="_blank" rel="noopener noreferrer">Meesho bulk upload products guide</a> for the official-template workflow, a free planning CSV, pre-upload checks and common error fixes.</p>
+            <p>Need help choosing the right next step? See our <a href="https://ecomfriendly.com/meesho-seller-support" target="_blank" rel="noopener noreferrer">Meesho seller support services</a> for account-readiness, catalog, order-workflow and pricing guidance—with clear privacy and platform-support boundaries.</p>
+          </div>
+
+          <!-- Meesho Tools Grid -->
+          <div class="tools-grid">
+            <article class="card tool-card tool-card--meesho">
+              <div class="tool-top-bar"></div>
+              <div class="tool-card-head">
+                <div class="tool-emoji tool-emoji--pink">⭐</div>
+                <span class="badge-amber">NEW · Flagship</span>
+              </div>
+              <h3 class="tool-name">AutoLister AI</h3>
+              <p class="tool-kind">AI bulk listing tool</p>
+              <p class="tool-tagline">Full Meesho catalogs, built by AI</p>
+              <p class="tool-desc">Upload photos + your template — AI fills every title, attribute, HSN &amp; GST and exports an upload-ready catalog. You do nothing.</p>
+              <a class="tool-cta tool-cta--pink" href="https://ecomfriendly.com/autolister" target="_blank" rel="noopener noreferrer" aria-label="Try AutoLister: AutoLister AI">Try AutoLister →</a>
+            </article>
+
+            <article class="card tool-card tool-card--meesho">
+              <div class="tool-top-bar"></div>
+              <div class="tool-card-head">
+                <div class="tool-emoji tool-emoji--pink">✂️</div>
+                <span class="badge-green">FREE</span>
+              </div>
+              <h3 class="tool-name">Meesho Label Cropper</h3>
+              <p class="tool-tagline">Print-ready 4x6 labels in seconds</p>
+              <p class="tool-desc">Crop label PDFs to thermal 4x6 or 4-per-A4 sheets. Auto-removes invoices, sorts by SKU — no login needed.</p>
+              <a class="tool-cta tool-cta--green" href="https://ecomfriendly.com/meesho-label-cropper" target="_blank" rel="noopener noreferrer" aria-label="Use Free Tool: Meesho Label Cropper">Use Free Tool →</a>
+              <p class="tool-note">✓ No credit card needed</p>
+            </article>
+
+            <article class="card tool-card tool-card--meesho">
+              <div class="tool-top-bar"></div>
+              <div class="tool-card-head">
+                <div class="tool-emoji tool-emoji--pink">📊</div>
+                <span class="badge-green">FREE</span>
+              </div>
+              <h3 class="tool-name">Meesho Profit Calculator</h3>
+              <p class="tool-tagline">Know exactly where you make &amp; lose money</p>
+              <p class="tool-desc">Upload your payment sheet for order-, SKU- and date-wise profit &amp; loss — with Excel export. Data stays on your device.</p>
+              <a class="tool-cta tool-cta--green" href="https://ecomfriendly.com/tools/pnl" target="_blank" rel="noopener noreferrer" aria-label="Use Free Tool: Meesho Profit Calculator">Use Free Tool →</a>
+              <p class="tool-note">✓ No credit card needed</p>
+            </article>
+
+            <article class="card tool-card tool-card--meesho">
+              <div class="tool-top-bar"></div>
+              <div class="tool-card-head">
+                <div class="tool-emoji tool-emoji--pink">✨</div>
+                <span class="badge-green">FREE</span>
+              </div>
+              <h3 class="tool-name">AI Listing Generator</h3>
+              <p class="tool-tagline">Photo → full Meesho/Flipkart listing</p>
+              <p class="tool-desc">Upload a product photo and AI writes the title, description and attributes for you. Bulk-generate to Excel too. 5 free a day.</p>
+              <a class="tool-cta tool-cta--green" href="https://ecomfriendly.com/tools/ai-listing-generator" target="_blank" rel="noopener noreferrer" aria-label="Use Free Tool: AI Listing Generator">Use Free Tool →</a>
+              <p class="tool-note">✓ No credit card needed</p>
+            </article>
+
+            <article class="card tool-card tool-card--meesho">
+              <div class="tool-top-bar"></div>
+              <div class="tool-card-head">
+                <div class="tool-emoji tool-emoji--pink">🚀</div>
+                <span class="badge-amber">From ₹83/mo</span>
+              </div>
+              <h3 class="tool-name">Meesho Listing Automation Tool</h3>
+              <p class="tool-tagline">Unlimited images + listing automation</p>
+              <p class="tool-desc">One extension that builds fee-optimised images and auto-creates listings. 10 free demo tokens to try it first.</p>
+              <a class="tool-cta tool-cta--pink" href="https://chromewebstore.google.com/detail/eajimcemkfgaadbhjbkkifilggooepcc" target="_blank" rel="noopener noreferrer" aria-label="Try Free: Meesho Listing Automation Tool">Try Free →</a>
+            </article>
+
+            <article class="card tool-card tool-card--meesho">
+              <div class="tool-top-bar"></div>
+              <div class="tool-card-head">
+                <div class="tool-emoji tool-emoji--pink">🔍</div>
+                <span class="badge-amber">From ₹99/mo</span>
+              </div>
+              <h3 class="tool-name">Meesho Seller Lens</h3>
+              <p class="tool-tagline">Competitor research on any Meesho page</p>
+              <p class="tool-desc">See any listing's real shipping cost, demand signal, ranking keywords and competitor prices while you browse.</p>
+              <a class="tool-cta tool-cta--pink" href="https://ecomfriendly.com/listings/seller-lens" target="_blank" rel="noopener noreferrer" aria-label="View Plans: Meesho Seller Lens">View Plans →</a>
+            </article>
+
+            <article class="card tool-card tool-card--meesho">
+              <div class="tool-top-bar"></div>
+              <div class="tool-card-head">
+                <div class="tool-emoji tool-emoji--pink">🏷️</div>
+                <span class="badge-green">FREE</span>
+              </div>
+              <h3 class="tool-name">Meesho Price Manager</h3>
+              <p class="tool-tagline">Completely free — bulk update prices in 60 seconds</p>
+              <p class="tool-desc">Scan every catalog, edit MSP per variant and generate the Meesho-ready upload .xlsx in one click. 100% free today, with more new features coming soon.</p>
+              <a class="tool-cta tool-cta--green" href="https://ecomfriendly.com/meesho-price-manager" target="_blank" rel="noopener noreferrer" aria-label="Use Free Tool: Meesho Price Manager">Use Free Tool →</a>
+              <p class="tool-note">✓ No credit card needed</p>
+            </article>
+          </div>
+
+          <!-- Flipkart Tools Banner -->
+          <div class="mp-banner mp-banner--flipkart">
+            <div class="mp-banner-left">
+              <span class="mp-icon">F</span>
+              <div>
+                <div class="mp-name">Flipkart Tools</div>
+                <div class="mp-count">3 tools for Flipkart sellers</div>
+              </div>
+            </div>
+            <a class="mp-view-all" href="https://ecomfriendly.com/tools/flipkart" target="_blank" rel="noopener noreferrer" aria-label="View all Flipkart tools">View all →</a>
+          </div>
+
+          <!-- Flipkart Tools Grid -->
+          <div class="tools-grid">
+            <article class="card tool-card tool-card--flipkart">
+              <div class="tool-top-bar"></div>
+              <div class="tool-card-head">
+                <div class="tool-emoji tool-emoji--blue">📦</div>
+                <span class="badge-green">FREE</span>
+              </div>
+              <h3 class="tool-name">Flipkart Label Cropper</h3>
+              <p class="tool-tagline">Crop labels, split invoices, get a pick-list</p>
+              <p class="tool-desc">Upload your invoice_labels PDF for a print-ready label PDF, separate invoice PDF and pick-list summary — split by courier.</p>
+              <a class="tool-cta tool-cta--green" href="https://ecomfriendly.com/flipkart-label-cropper" target="_blank" rel="noopener noreferrer" aria-label="Use Free Tool: Flipkart Label Cropper">Use Free Tool →</a>
+              <p class="tool-note">✓ No credit card needed</p>
+            </article>
+
+            <article class="card tool-card tool-card--flipkart">
+              <div class="tool-top-bar"></div>
+              <div class="tool-card-head">
+                <div class="tool-emoji tool-emoji--blue">✨</div>
+                <span class="badge-green">FREE</span>
+              </div>
+              <h3 class="tool-name">AI Listing Generator</h3>
+              <p class="tool-tagline">Photo → full Flipkart/Meesho listing</p>
+              <p class="tool-desc">Upload a product photo and AI writes the title, description and attributes for you. Bulk-generate to Excel too. 5 free a day.</p>
+              <a class="tool-cta tool-cta--green" href="https://ecomfriendly.com/tools/ai-listing-generator" target="_blank" rel="noopener noreferrer" aria-label="Use Free Tool: AI Listing Generator">Use Free Tool →</a>
+              <p class="tool-note">✓ No credit card needed</p>
+            </article>
+
+            <article class="card tool-card tool-card--flipkart">
+              <div class="tool-top-bar"></div>
+              <div class="tool-card-head">
+                <div class="tool-emoji tool-emoji--blue">⚡</div>
+                <span class="badge-amber">From ₹83/mo</span>
+              </div>
+              <h3 class="tool-name">Flipkart Listing Automation</h3>
+              <p class="tool-tagline">Stop listing products one by one</p>
+              <p class="tool-desc">Enter product details once — bulk mode fills data across multiple tabs inside the Flipkart seller portal.</p>
+              <a class="tool-cta tool-cta--blue" href="https://ecomfriendly.com/listings/flipkart-automation" target="_blank" rel="noopener noreferrer" aria-label="View Plans: Flipkart Listing Automation">View Plans →</a>
+            </article>
+          </div>
+
+          <!-- Amazon Coming Soon Banner -->
+          <div class="amazon-banner">
+            <div class="amazon-left">
+              <span class="amazon-icon">a</span>
+              <div>
+                <div class="amazon-title">Amazon Seller Tools</div>
+                <div class="amazon-sub">Order processing, label tools &amp; more — launching soon.</div>
+              </div>
+            </div>
+            <span class="amazon-pill">Coming soon</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features" class="surface-section">
+        <div class="container-5xl">
+          <div class="section-center-head">
+            <h2 class="section-title">Why EcomFriendly?</h2>
+            <p class="section-sub-sm">Designed specifically for Indian ecommerce sellers</p>
+          </div>
+
+          <div class="grid-3">
+            <div class="feature-card">
+              <div class="feature-emoji">🔑</div>
+              <h3 class="feature-title">Instant License Key</h3>
+              <p class="feature-desc">Get your license key immediately after payment. No waiting, no manual approval.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-emoji">🇮🇳</div>
+              <h3 class="feature-title">UPI &amp; Cards</h3>
+              <p class="feature-desc">Pay via UPI, Razorpay, debit/credit cards — all Indian payment methods supported.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-emoji">⚡</div>
+              <h3 class="feature-title">Chrome Extension</h3>
+              <p class="feature-desc">Install directly in your browser. Works right inside Meesho &amp; Flipkart — no separate app.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-emoji">🔄</div>
+              <h3 class="feature-title">Free Updates</h3>
+              <p class="feature-desc">All tools are updated regularly. Your license includes free updates forever.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-emoji">📞</div>
+              <h3 class="feature-title">WhatsApp Support</h3>
+              <p class="feature-desc">Get help directly on WhatsApp. We respond within 2 hours on working days.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-emoji">🔒</div>
+              <h3 class="feature-title">100% Private</h3>
+              <p class="feature-desc">Free tools run entirely in your browser — your files and data never leave your device.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="surface-section surface-section--tight-top">
+        <div class="container-5xl">
+          <h2 class="section-title section-title--centered-mb">What Sellers Say</h2>
+          <div class="grid-3">
+            <blockquote class="testimonial-card">
+              <p class="testimonial-quote">“The bulk listing tool saved me 3 hours every day. I went from 50 to 500 products in one week!”</p>
+              <footer class="testimonial-author">Priya Sharma</footer>
+              <div class="testimonial-role">Meesho Seller, Delhi</div>
+            </blockquote>
+            <blockquote class="testimonial-card">
+              <p class="testimonial-quote">“The image generator reduced my shipping fees by ₹8 per order. That adds up to thousands monthly!”</p>
+              <footer class="testimonial-author">Rahul Gupta</footer>
+              <div class="testimonial-role">Flipkart Seller, Mumbai</div>
+            </blockquote>
+            <blockquote class="testimonial-card">
+              <p class="testimonial-quote">“Finally a tool made for Indian sellers. Setup was easy and WhatsApp support is super responsive.”</p>
+              <footer class="testimonial-author">Anjali Singh</footer>
+              <div class="testimonial-role">Meesho Seller, Jaipur</div>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seller Guides / Blog -->
+      <section id="blog" class="page-section">
+        <div class="container-5xl">
+          <div class="section-center-head">
+            <h2 class="section-title">Seller Guides &amp; Tips</h2>
+            <p class="section-sub-sm">Answers to the questions Meesho &amp; Flipkart sellers ask the most</p>
+          </div>
+          <div class="grid-3">
+            <a class="card guide-card" href="https://ecomfriendly.com/blog/meesho-ai-auto-listing-workflow" target="_blank" rel="noopener noreferrer">
+              <div class="guide-emoji">✨</div>
+              <span class="guide-tag">Listing</span>
+              <h3 class="guide-title">Meesho AI Auto Listing: From Product Photo to a Reviewed Catalog</h3>
+              <p class="guide-desc">A practical Meesho AI listing workflow: draft from a photo, verify product facts, reuse safe defaults, autofill the Supplier Panel and review before submitting.</p>
+              <span class="guide-link">Read guide →</span>
+            </a>
+            <a class="card guide-card" href="https://ecomfriendly.com/blog/meesho-product-research-price-checklist" target="_blank" rel="noopener noreferrer">
+              <div class="guide-emoji">🔎</div>
+              <span class="guide-tag">Strategy</span>
+              <h3 class="guide-title">Meesho Product Research: Check Demand, Competition and Real Margin</h3>
+              <p class="guide-desc">A Meesho product research checklist using competitor prices, demand signals, shipping, returns and your own costs before you decide what to list.</p>
+              <span class="guide-link">Read guide →</span>
+            </a>
+            <a class="card guide-card" href="https://ecomfriendly.com/blog/meesho-label-crop-a4-print-guide" target="_blank" rel="noopener noreferrer">
+              <div class="guide-emoji">🖨️</div>
+              <span class="guide-tag">Labels</span>
+              <h3 class="guide-title">Meesho Label Crop for A4 Printing: Four Labels per Sheet</h3>
+              <p class="guide-desc">Print Meesho shipping labels on a regular A4 printer: crop the source PDF, choose four labels per sheet, check barcodes and keep invoice details intact.</p>
+              <span class="guide-link">Read guide →</span>
+            </a>
+          </div>
+          <div class="section-center-foot">
+            <a class="outline-green-btn" href="https://ecomfriendly.com/blog" target="_blank" rel="noopener noreferrer">View All Seller Guides →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="surface-section">
+        <div class="container-3xl">
+          <div class="section-center-head section-center-head--sm">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-sub-sm">Everything sellers ask before getting started</p>
+          </div>
+          <div class="faq-list" id="faqList">
+            <!-- Populated dynamically by app.js -->
+          </div>
+          <div class="faq-footer">
+            <p>Still deciding where to start? Browse the full range of <a href="https://ecomfriendly.com/meesho-tools" target="_blank" rel="noopener noreferrer">Meesho seller tools</a>, from label cropping to profit analysis.</p>
+            <p>Still have a question? <a href="https://ecomfriendly.com/contact" target="_blank" rel="noopener noreferrer">Contact us →</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="final-cta">
+        <h2 class="final-cta-title">Ready to grow your business?</h2>
+        <p class="final-cta-sub">Join 10,000+ sellers using EcomFriendly tools today.</p>
+        <a class="final-cta-btn" href="https://ecomfriendly.com/auth/signup" target="_blank" rel="noopener noreferrer">Get Started Free →</a>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="logo.svg" alt="EcomFriendly logo" width="28" height="28" />
+            <span class="footer-brand-name"><span class="footer-green">Ecom</span>Friendly</span>
+          </div>
+          <p class="footer-desc">Browser extensions &amp; tools for Indian Meesho and Flipkart sellers.</p>
+          <a href="https://wa.me/919373996978" target="_blank" rel="noopener noreferrer" class="wa-btn">💬 WhatsApp Support</a>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Our Tools</h3>
+          <ul class="footer-links">
+            <li><a href="https://ecomfriendly.com/meesho-automation-extension" target="_blank" rel="noopener noreferrer">Meesho Automation Extension</a></li>
+            <li><a href="https://ecomfriendly.com/listings/flipkart-automation" target="_blank" rel="noopener noreferrer">Flipkart Automation Tool</a></li>
+            <li><a href="https://ecomfriendly.com/listings/seller-lens" target="_blank" rel="noopener noreferrer">Meesho Price Tracker Extension</a></li>
+            <li><a href="https://ecomfriendly.com/meesho-label-cropper" target="_blank" rel="noopener noreferrer">Meesho Label Cropper (Free)</a></li>
+            <li><a href="https://ecomfriendly.com/meesho-profit-calculator" target="_blank" rel="noopener noreferrer">Meesho Profit Calculator (Free)</a></li>
+            <li><a href="https://ecomfriendly.com/flipkart-label-cropper" target="_blank" rel="noopener noreferrer">Flipkart Label Cropper (Free)</a></li>
+            <li><a href="https://ecomfriendly.com/tools/meesho" target="_blank" rel="noopener noreferrer">All Meesho Seller Tools</a></li>
+            <li><a href="https://ecomfriendly.com/listings" target="_blank" rel="noopener noreferrer">All EcomFriendly Tools</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Account Management</h3>
+          <ul class="footer-links">
+            <li><a href="https://ecomfriendly.com/flipkart-account-management-services" target="_blank" rel="noopener noreferrer">Flipkart Account Management</a></li>
+            <li><a href="https://ecomfriendly.com/meesho-account-management-services" target="_blank" rel="noopener noreferrer">Meesho Account Management</a></li>
+            <li><a href="https://ecomfriendly.com/myntra-account-management" target="_blank" rel="noopener noreferrer">Myntra Account Management</a></li>
+            <li><a href="https://ecomfriendly.com/amazon-account-management" target="_blank" rel="noopener noreferrer">Amazon Account Management</a></li>
+            <li><a href="https://ecomfriendly.com/jiomart-account-management" target="_blank" rel="noopener noreferrer">JioMart Account Management</a></li>
+            <li><a href="https://ecomfriendly.com/account-management" target="_blank" rel="noopener noreferrer">All Marketplaces</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Account</h3>
+          <ul class="footer-links">
+            <li><a href="https://ecomfriendly.com/dashboard" target="_blank" rel="noopener noreferrer">My Tools &amp; Keys</a></li>
+            <li><a href="https://ecomfriendly.com/auth/signup" target="_blank" rel="noopener noreferrer">Create Account</a></li>
+            <li><a href="https://ecomfriendly.com/auth/login" target="_blank" rel="noopener noreferrer">Login</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Support</h3>
+          <ul class="footer-links">
+            <li><a href="https://ecomfriendly.com/meesho-seller-support" target="_blank" rel="noopener noreferrer">Meesho Seller Support</a></li>
+            <li><a href="https://ecomfriendly.com/about" target="_blank" rel="noopener noreferrer">About Us</a></li>
+            <li><a href="https://ecomfriendly.com/contact" target="_blank" rel="noopener noreferrer">Contact Support</a></li>
+            <li><a href="https://wa.me/919373996978" target="_blank" rel="noopener noreferrer">WhatsApp Help</a></li>
+            <li><a href="#blog">Seller Blog</a></li>
+            <li><a href="https://ecomfriendly.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">© 2026 EcomFriendly. All rights reserved. | Payments powered by Razorpay</div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
